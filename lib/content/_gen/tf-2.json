@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "category": "copy",
+      "difficulty": "easy",
+      "statement": "int[] b = a; 처럼 배열을 = 연산자로 대입하면 a의 모든 원소가 새로운 배열로 복사되어 a와 b는 완전히 독립적인 배열이 된다.",
+      "answer": false,
+      "explanation": "= 연산자는 배열의 주소(참조, Reference)만 복사하는 얕은 복사(Shallow Copy)입니다. 따라서 a와 b는 같은 배열을 가리키며, 원소가 복사되어 독립적인 배열이 되는 것이 아닙니다. b[0]을 바꾸면 a[0]도 함께 바뀝니다.",
+      "relatedConcept": "= 연산자는 항상 주소(참조)만 복사한다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "easy",
+      "statement": "int[] b = a; 로 대입한 뒤 b[0] = 99; 를 실행하면 a[0]의 값도 99로 바뀐다.",
+      "answer": true,
+      "explanation": "int[] b = a; 는 얕은 복사(Shallow Copy)로 주소만 복사되어 a와 b가 같은 배열을 가리킵니다. 따라서 b[0]을 바꾸면 같은 배열의 a[0]도 함께 99가 됩니다.",
+      "relatedConcept": "얕은 복사(Shallow Copy)에서는 두 변수가 같은 배열을 공유한다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "medium",
+      "statement": "int[] c = new int[a.length]; 로 새 배열을 만든 뒤 for 반복문으로 c[i] = a[i]; 하여 원소를 모두 복사하면, 이후 c[0]을 바꿔도 a[0]은 그대로 유지된다.",
+      "answer": true,
+      "explanation": "new 로 새 배열을 만들고 원소를 하나씩 복사하는 것은 깊은 복사(Deep Copy)입니다. c와 a는 서로 다른 배열이므로 c[0]을 바꿔도 a[0]은 영향을 받지 않습니다.",
+      "relatedConcept": "깊은 복사(Deep Copy)는 새 배열을 만들고 원소를 복사하여 독립적인 배열을 만든다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "easy",
+      "statement": "깊은 복사(Deep Copy)를 하려면 new 로 새 배열을 만든 뒤 원소들을 하나씩 복사해 넣어야 한다.",
+      "answer": true,
+      "explanation": "깊은 복사(Deep Copy)는 new 로 새 배열을 만들고 for 등을 이용해 원소를 하나씩 복사하는 방식입니다. 그래야 원본과 독립적인 별도의 배열이 됩니다.",
+      "relatedConcept": "깊은 복사(Deep Copy)는 새 배열 생성 + 원소 복사가 필요하다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "medium",
+      "statement": "메서드에 배열을 인자로 전달하면 Java는 항상 깊은 복사(Deep Copy)를 하므로, 메서드 안에서 배열 원소를 바꿔도 원본 배열은 절대 바뀌지 않는다.",
+      "answer": false,
+      "explanation": "메서드에 배열을 전달하는 것은 주소(참조)를 전달하는 얕은 복사(Shallow Copy)입니다. 따라서 doubleArray(arr)처럼 메서드 안에서 원소를 바꾸면 원본 배열도 함께 바뀝니다. 만약 항상 깊은 복사였다면 메서드가 원본을 바꿀 수 없었을 것입니다.",
+      "relatedConcept": "배열을 메서드 인자로 전달하는 것은 주소를 전달하는 얕은 복사이다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "medium",
+      "statement": "doubleArray(arr) 메서드가 내부에서 arr의 각 원소를 2배로 바꾸면, 메서드 호출이 끝난 뒤 원본 arr의 원소도 2배로 바뀌어 있다.",
+      "answer": true,
+      "explanation": "배열을 메서드에 전달하면 주소가 전달되는 얕은 복사(Shallow Copy)이므로, 메서드 안에서 원소를 바꾸면 같은 배열인 원본 arr도 바뀝니다.",
+      "relatedConcept": "메서드 인자로 전달된 배열은 원본과 같은 배열을 가리킨다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "hard",
+      "statement": "Java가 배열을 메서드에 전달할 때 항상 깊은 복사를 했다면, 메서드 안에서 원소를 변경해도 원본 배열은 바뀌지 않았을 것이다.",
+      "answer": true,
+      "explanation": "가정대로 항상 깊은 복사(Deep Copy)였다면 메서드는 원본과 별개의 복사본을 받게 되어 원본을 바꿀 수 없습니다. 실제 Java는 주소를 전달하는 얕은 복사를 하므로 원본이 바뀌는 것입니다.",
+      "relatedConcept": "원본 변경 가능 여부로 얕은 복사와 깊은 복사를 구분할 수 있다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "hard",
+      "statement": "= 연산자는 상황에 따라 어떤 때는 주소를 복사하고 어떤 때는 원소 전체를 복사하는 깊은 복사를 자동으로 수행한다.",
+      "answer": false,
+      "explanation": "= 연산자는 상황과 관계없이 항상 주소(참조)만 복사합니다. 원소 전체를 복사하는 깊은 복사(Deep Copy)는 = 연산자만으로는 절대 일어나지 않으며, new 와 반복문 등을 직접 작성해야 합니다.",
+      "relatedConcept": "= 연산자는 예외 없이 항상 주소만 복사한다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "exam",
+      "statement": "깊은 복사(Deep Copy)로 만든 배열 c는 원본 a와 원소 값은 같지만 서로 다른 배열이므로, c를 변경해도 a에는 영향이 없다.",
+      "answer": true,
+      "explanation": "깊은 복사는 원소 값을 똑같이 복사하되 별도의 새 배열을 만들기 때문에, 값은 같아도 서로 다른 배열입니다. 따라서 한쪽을 바꿔도 다른 쪽은 영향을 받지 않습니다.",
+      "relatedConcept": "깊은 복사된 배열은 값이 같아도 독립적인 별개의 배열이다."
+    },
+    {
+      "category": "copy",
+      "difficulty": "easy",
+      "statement": "얕은 복사(Shallow Copy)된 두 배열 변수 a, b 중 한쪽만 원소를 바꾸면 다른 쪽은 바뀌지 않는다.",
+      "answer": false,
+      "explanation": "얕은 복사에서는 a와 b가 같은 배열을 가리키므로, 한쪽에서 원소를 바꾸면 다른 쪽에서도 같은 배열이라 똑같이 바뀐 것이 보입니다. 한쪽만 바뀌는 것은 깊은 복사일 때의 특징입니다.",
+      "relatedConcept": "얕은 복사에서는 같은 배열을 공유하므로 변경이 양쪽에 나타난다."
+    },
+    {
+      "category": "copy-2d",
+      "difficulty": "hard",
+      "statement": "2차원 배열의 깊은 복사(Deep Copy)를 하려면 바깥 배열을 new 로 만들고, 각 행(row)도 new 로 만든 뒤, 원소까지 복사해야 한다.",
+      "answer": true,
+      "explanation": "2차원 배열의 깊은 복사는 바깥 배열 new, 각 행 배열 new, 원소 복사의 세 가지가 모두 필요합니다. 셋 중 하나라도 빠지면 행이 공유되어 완전한 깊은 복사가 되지 않습니다.",
+      "relatedConcept": "2차원 깊은 복사는 바깥 배열 + 각 행 + 원소 복사가 모두 필요하다."
+    },
+    {
+      "category": "copy-2d",
+      "difficulty": "medium",
+      "statement": "2차원 배열에서 바깥 배열만 new 로 새로 만들고 copied[r] = array[r]; 처럼 행을 대입하면 완전한 깊은 복사(Deep Copy)가 된다.",
+      "answer": false,
+      "explanation": "바깥 배열만 새로 만들어도 copied[r] = array[r]; 는 행 배열의 주소만 복사하는 얕은 복사(Shallow Copy)입니다. 행이 공유되므로 copied[0][0]을 바꾸면 원본 array[0][0]도 바뀝니다. 각 행도 new 로 만들고 원소까지 복사해야 깊은 복사입니다.",
+      "relatedConcept": "바깥 배열만 새로 만드는 것으로는 2차원 깊은 복사가 되지 않는다."
+    },
+    {
+      "category": "copy-2d",
+      "difficulty": "hard",
+      "statement": "copied = new int[행수][]; 로 바깥 배열을 만든 뒤 copied[r] = array[r]; 로 각 행을 대입하면, copied[0][0]을 바꿀 때 원본 array[0][0]도 함께 바뀐다.",
+      "answer": true,
+      "explanation": "copied[r] = array[r]; 는 행 배열의 주소만 복사하는 얕은 복사(Shallow Copy)이므로 두 배열은 같은 행을 공유합니다. 따라서 copied[0][0]을 바꾸면 같은 행을 가리키는 원본 array[0][0]도 바뀝니다.",
+      "relatedConcept": "행 주소를 대입하면 행이 공유되어 변경이 원본에 반영된다."
+    },
+    {
+      "category": "copy-2d",
+      "difficulty": "exam",
+      "statement": "2차원 얕은 복사에서 바깥 배열 copied 자체는 원본 array와 다른 새 배열일 수 있지만, 각 행은 원본과 같은 배열을 공유한다.",
+      "answer": true,
+      "explanation": "copied = new int[행수][]; 처럼 바깥 배열을 새로 만들면 copied 자체는 원본과 다른 배열입니다. 그러나 copied[r] = array[r]; 로 행 주소만 복사하면 각 행은 원본과 공유되므로 원소를 바꾸면 양쪽 모두 바뀝니다.",
+      "relatedConcept": "2차원 얕은 복사는 바깥 배열은 별개여도 행은 공유될 수 있다."
+    },
+    {
+      "category": "copy-2d",
+      "difficulty": "medium",
+      "statement": "1차원 배열 r1로부터 deepCopyRows 방식으로 각 행을 new 로 만들고 원소를 복사하면, 이후 r1을 수정해도 복사본 copied[0]은 바뀌지 않는다.",
+      "answer": true,
+      "explanation": "deepCopyRows는 각 행을 new 로 새로 만들고 원소를 복사하는 깊은 복사(Deep Copy)이므로, 복사본 행은 원본 r1과 독립적입니다. 따라서 r1을 수정해도 copied[0]은 그대로입니다.",
+      "relatedConcept": "각 행을 new로 만들어 원소를 복사하면 행이 독립적이 된다."
+    },
+    {
+      "category": "copy-2d",
+      "difficulty": "hard",
+      "statement": "1차원 배열 r1을 shallowCopyRows 방식으로 copied[i] = r1; 처럼 주소만 복사하면, r1[0]을 수정할 때 copied[0][0]도 함께 바뀐다.",
+      "answer": true,
+      "explanation": "shallowCopyRows는 copied[i] = ri; 처럼 행의 주소만 복사하는 얕은 복사(Shallow Copy)입니다. copied[0]과 r1은 같은 배열을 가리키므로 r1[0]을 수정하면 copied[0][0]도 함께 바뀝니다.",
+      "relatedConcept": "행 주소를 복사하면 원본과 복사본이 같은 행을 공유한다."
+    },
+    {
+      "category": "copy-2d",
+      "difficulty": "exam",
+      "statement": "2차원 배열에서 바깥 배열과 각 행을 모두 new 로 만들었더라도 원소를 복사하는 단계를 빠뜨리면 깊은 복사(Deep Copy)가 완성되지 않는다.",
+      "answer": true,
+      "explanation": "2차원 깊은 복사는 바깥 배열 new, 각 행 new, 원소 복사 세 가지가 모두 필요합니다. 원소 복사를 빠뜨리면 새 행에는 원본 값이 채워지지 않으므로 의도한 깊은 복사가 완성되지 않습니다. 세 단계 모두 필요합니다.",
+      "relatedConcept": "2차원 깊은 복사는 세 단계가 모두 갖춰져야 완성된다."
+    },
+    {
+      "category": "copy-2d",
+      "difficulty": "medium",
+      "statement": "2차원 배열을 int[][] b = a; 로 대입하면 바깥 배열과 모든 행이 새로 복사되어 a와 b는 완전히 독립적인 배열이 된다.",
+      "answer": false,
+      "explanation": "int[][] b = a; 역시 = 연산자이므로 바깥 배열의 주소만 복사하는 얕은 복사(Shallow Copy)입니다. a와 b는 같은 바깥 배열을 가리키고 행도 모두 공유하므로, b의 원소를 바꾸면 a도 바뀝니다. 새 배열이 만들어지지 않습니다.",
+      "relatedConcept": "= 연산자는 2차원 배열에서도 주소만 복사한다."
+    }
+  ]
+}

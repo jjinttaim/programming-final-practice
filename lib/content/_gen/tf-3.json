@@ -1,0 +1,148 @@
+{
+  "items": [
+    {
+      "category": "methods",
+      "difficulty": "medium",
+      "statement": "doubleArray 메서드에서 일반 인덱스 for문으로 arr[i] *= 2; 를 수행하면 배열(Array)의 원본 값이 변경된다.",
+      "answer": true,
+      "explanation": "인덱스 for문은 arr[i]에 직접 접근해 값을 바꾸므로 원본 배열의 요소가 실제로 두 배가 됩니다.",
+      "relatedConcept": "배열 원본 수정 (인덱스 for)"
+    },
+    {
+      "category": "methods",
+      "difficulty": "medium",
+      "statement": "for-each 문에서 지역변수(예: x)에 x *= 2; 를 하면 배열(Array)의 원본 값도 함께 변경된다.",
+      "answer": false,
+      "explanation": "for-each의 변수는 요소 값을 복사한 지역변수이므로, 거기에 *= 2 를 해도 원본 배열은 바뀌지 않습니다.",
+      "relatedConcept": "for-each 지역변수 복사"
+    },
+    {
+      "category": "methods",
+      "difficulty": "easy",
+      "statement": "printArray 메서드는 for-each 문을 사용해 배열(Array)의 모든 요소를 출력할 수 있다.",
+      "answer": true,
+      "explanation": "printArray는 for-each로 각 요소를 순회하며 출력하므로 인덱스 없이도 전체 출력이 가능합니다.",
+      "relatedConcept": "for-each 출력"
+    },
+    {
+      "category": "methods",
+      "difficulty": "easy",
+      "statement": "containsNumber 메서드는 찾는 값을 발견하면 즉시 return true 로 종료하여, 끝까지 다 돌지 않고 효율적으로 끝낼 수 있다.",
+      "answer": true,
+      "explanation": "찾는 즉시 return true 하므로 불필요한 반복을 건너뜁니다. 끝까지 없으면 false를 반환합니다.",
+      "relatedConcept": "조기 반환(early return)"
+    },
+    {
+      "category": "methods",
+      "difficulty": "medium",
+      "statement": "containsNumber 메서드는 찾는 값이 배열(Array)에 없을 때만 false를 반환하므로, 첫 요소에서 일치하더라도 반드시 끝까지 순회해야 한다.",
+      "answer": false,
+      "explanation": "일치하는 순간 즉시 return true 하므로 끝까지 순회하지 않습니다. 끝까지 순회는 값이 없을 때만 일어납니다.",
+      "relatedConcept": "조기 반환(early return)"
+    },
+    {
+      "category": "methods",
+      "difficulty": "hard",
+      "statement": "getMinMax 메서드에서 min, max를 0이 아니라 arr[0]으로 초기화하는 이유는, 배열(Array) 요소가 모두 음수일 때 max가 0으로 잘못 나오는 것을 막기 위해서다.",
+      "answer": true,
+      "explanation": "초깃값을 0으로 두면 모든 값이 음수일 때 0보다 큰 값이 없어 max가 0으로 틀리게 됩니다. arr[0]으로 시작하면 안전합니다.",
+      "relatedConcept": "최댓값 초기화 함정"
+    },
+    {
+      "category": "methods",
+      "difficulty": "medium",
+      "statement": "getMinMax 메서드가 return new int[]{max, min}; 으로 반환하면, 반환 배열(Array)의 0번 인덱스에는 최댓값이, 1번 인덱스에는 최솟값이 들어간다.",
+      "answer": true,
+      "explanation": "{max, min} 순서로 담았으므로 인덱스 0은 max, 인덱스 1은 min이 됩니다.",
+      "relatedConcept": "배열 반환 순서"
+    },
+    {
+      "category": "methods",
+      "difficulty": "medium",
+      "statement": "sumArrays 메서드는 result = new int[arr1.length]; 로 새 배열(Array)을 만들고 result[i] = arr1[i] + arr2[i]; 로 두 배열의 같은 위치 합을 저장한다.",
+      "answer": true,
+      "explanation": "arr1 길이만큼 결과 배열을 만들고 같은 인덱스끼리 더해 저장하는 것이 sumArrays의 동작입니다.",
+      "relatedConcept": "배열 요소별 합"
+    },
+    {
+      "category": "methods",
+      "difficulty": "hard",
+      "statement": "sumArrays 메서드에서 arr1과 arr2의 길이(length)가 다르면 항상 컴파일 오류가 발생한다.",
+      "answer": false,
+      "explanation": "길이가 달라도 컴파일은 되며, 실행 중 더 짧은 배열 범위를 벗어날 때 ArrayIndexOutOfBoundsException(런타임 예외)이 발생합니다.",
+      "relatedConcept": "ArrayIndexOutOfBoundsException"
+    },
+    {
+      "category": "random-sort",
+      "difficulty": "medium",
+      "statement": "(int)(Math.random() * 45) + 1 은 1부터 45까지의 정수를 만든다.",
+      "answer": true,
+      "explanation": "Math.random()*45는 0~44 정수가 되고 여기에 +1 을 하면 1~45가 됩니다.",
+      "relatedConcept": "Math.random 범위"
+    },
+    {
+      "category": "random-sort",
+      "difficulty": "medium",
+      "statement": "(int)(Math.random() * 45) 는 1부터 45까지의 정수를 만든다.",
+      "answer": false,
+      "explanation": "+1 이 없으면 0~44 범위가 됩니다. 1~45를 만들려면 +1 이 필요합니다.",
+      "relatedConcept": "Math.random 범위"
+    },
+    {
+      "category": "random-sort",
+      "difficulty": "hard",
+      "statement": "중복 없는 로또 번호를 뽑을 때, contains(arr, length, value)에서 arr.length가 아니라 실제 채운 length까지만 검사하는 이유는, 아직 채우지 않은 0(기본값)을 이미 뽑힌 번호로 오판하지 않기 위해서다.",
+      "answer": true,
+      "explanation": "int 배열의 미채운 칸은 0이므로 arr.length 전체를 검사하면 0을 '존재하는 값'으로 잘못 판단합니다. 채운 length까지만 검사해야 정확합니다.",
+      "relatedConcept": "채운 길이까지 검사"
+    },
+    {
+      "category": "random-sort",
+      "difficulty": "easy",
+      "statement": "중복 없는 랜덤 추첨에서 새로 뽑은 값이 이미 배열(Array)에 있으면, do-while 등으로 다시 뽑아 중복을 방지한다.",
+      "answer": true,
+      "explanation": "이미 있는 값이면 재추첨(do-while 반복)하여 중복 없이 채워 나갑니다.",
+      "relatedConcept": "중복 방지 재추첨"
+    },
+    {
+      "category": "random-sort",
+      "difficulty": "easy",
+      "statement": "Arrays.sort(a)는 정렬된 새 배열(Array)을 반환(return)하며, 원본 배열 a는 그대로 유지된다.",
+      "answer": false,
+      "explanation": "Arrays.sort는 반환값이 void이며, 원본 배열을 제자리(in-place)에서 오름차순으로 정렬합니다. 새 배열을 만들지 않습니다.",
+      "relatedConcept": "Arrays.sort in-place"
+    },
+    {
+      "category": "random-sort",
+      "difficulty": "medium",
+      "statement": "Arrays.sort(a)는 원본 배열(Array)을 오름차순으로 제자리 정렬하고 반환형은 void이다.",
+      "answer": true,
+      "explanation": "Arrays.sort는 원본을 그대로 오름차순 정렬하며 아무것도 반환하지 않습니다(void).",
+      "relatedConcept": "Arrays.sort in-place"
+    },
+    {
+      "category": "random-sort",
+      "difficulty": "easy",
+      "statement": "Arrays.toString(a)는 배열(Array)의 내용을 \"[1, 2, 3]\"과 같은 문자열 형식으로 만들어 준다.",
+      "answer": true,
+      "explanation": "Arrays.toString은 대괄호와 쉼표로 구분된 \"[1, 2, 3]\" 형태의 문자열을 반환합니다.",
+      "relatedConcept": "Arrays.toString 형식"
+    },
+    {
+      "category": "random-sort",
+      "difficulty": "hard",
+      "statement": "hasSameElements 메서드에서 boolean[] used로 매칭 여부를 표시하지 않으면, {1, 1, 2}와 {1, 2, 3}을 같은 구성으로 잘못 판단할 수 있다.",
+      "answer": true,
+      "explanation": "used 없이 단순 포함 검사만 하면 {1,1,2}의 두 1이 {1,2,3}의 같은 1에 중복 매칭되어 잘못 true가 나올 수 있습니다. used로 이미 쓴 요소를 막아야 합니다.",
+      "relatedConcept": "중복 매칭 방지(used)"
+    },
+    {
+      "category": "array-2d",
+      "difficulty": "easy",
+      "statement": "int[][] a = new int[3][4]; 로 만든 2차원 배열(2D Array)에서 a.length는 4(열 개수)이다.",
+      "answer": false,
+      "explanation": "a.length는 행(row) 개수인 3입니다. 열 개수 4는 a[i].length로 구합니다. new int[3][4]는 3행 4열입니다.",
+      "relatedConcept": "2차원 배열 행/열 length"
+    }
+  ]
+}

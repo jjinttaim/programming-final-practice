@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  background: #0a0e16;
+  color: #e6edf6;
+}
+
+body {
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(
+      1200px 600px at 8% -10%,
+      rgba(99, 102, 241, 0.12),
+      transparent 60%
+    ),
+    radial-gradient(900px 500px at 100% 0%, rgba(236, 72, 153, 0.08), transparent 55%);
+  background-attachment: fixed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* 스크롤바 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e3a52;
+  border-radius: 6px;
+  border: 2px solid #0a0e16;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4a68;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-bg-panel/80 backdrop-blur-sm shadow-panel;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-border-strong hover:-translate-y-0.5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold
+      transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed select-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand-gradient text-white shadow-glow hover:brightness-110 active:brightness-95;
+  }
+  .btn-ghost {
+    @apply btn border border-border bg-bg-elevated text-ink-soft hover:text-ink hover:border-border-strong;
+  }
+  .btn-ok {
+    @apply btn bg-ok-dim/15 text-ok border border-ok-dim/40 hover:bg-ok-dim/25;
+  }
+  .btn-bad {
+    @apply btn bg-bad-dim/15 text-bad border border-bad-dim/40 hover:bg-bad-dim/25;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-ink-soft;
+  }
+  .pill-tab {
+    @apply rounded-lg px-3 py-1.5 text-sm font-medium transition-colors cursor-pointer;
+  }
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wider text-ink-muted;
+  }
+  .codeblock {
+    @apply rounded-xl border border-border bg-[#0b101b] p-4 font-mono text-[13px] leading-relaxed overflow-x-auto whitespace-pre text-ink;
+  }
+  .input-base {
+    @apply rounded-lg border border-border bg-bg-soft px-3 py-2 text-sm text-ink outline-none
+      focus:border-brand focus:ring-2 focus:ring-brand/30 transition;
+  }
+}
+
+/* 진행/정답 색 강조 */
+.tok-ok {
+  color: #34d399;
+}
+.tok-bad {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.14);
+  border-radius: 2px;
+}
+.tok-pending {
+  color: #6b7689;
+}
+.tok-cursor {
+  background: rgba(129, 140, 248, 0.35);
+  border-radius: 2px;
+}
+
+/* 라인 하이라이트 (코드 비교) */
+.line-missing {
+  background: rgba(52, 211, 153, 0.1);
+  border-left: 3px solid #34d399;
+}
+.line-extra {
+  background: rgba(248, 113, 113, 0.1);
+  border-left: 3px solid #f87171;
+}
+.line-equal {
+  border-left: 3px solid transparent;
+}

@@ -1,0 +1,244 @@
+{
+  "items": [
+    {
+      "category": "concept",
+      "difficulty": "easy",
+      "mcType": "concept",
+      "prompt": "자바(Java)에서 배열(Array)의 자료형 분류로 옳은 것은?",
+      "code": "",
+      "choices": [
+        "기본형(Primitive Type)이다",
+        "참조형(Reference Type)이며 변수에는 주소가 저장된다",
+        "기본형이면서 값 자체가 변수에 저장된다",
+        "상황에 따라 기본형과 참조형을 모두 가진다"
+      ],
+      "answerIndex": 1,
+      "explanation": "배열(Array)은 참조형(Reference Type)으로, 배열 변수에는 실제 데이터가 아니라 배열 객체가 저장된 메모리 주소가 저장된다. int, double 같은 기본형(Primitive Type)과 달리 변수가 값을 직접 담지 않는다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "easy",
+      "mcType": "output",
+      "prompt": "다음 코드를 실행했을 때 출력 결과는?",
+      "code": "int[] a = new int[5];\nSystem.out.println(a[2]);",
+      "choices": [
+        "0",
+        "null",
+        "쓰레기값(임의의 정수)",
+        "컴파일 에러"
+      ],
+      "answerIndex": 0,
+      "explanation": "new int[5]로 정의하면 모든 원소가 기본값으로 자동 초기화된다. int형 배열의 기본값은 0이므로 a[2]는 0이 출력된다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "medium",
+      "mcType": "bug",
+      "prompt": "다음 코드에서 발생하는 문제는?",
+      "code": "int[] a;\na[0] = 1;\nSystem.out.println(a[0]);",
+      "choices": [
+        "정상 실행되어 1이 출력된다",
+        "0이 출력된다",
+        "NullPointerException(널 포인터 예외)이 발생한다",
+        "ArrayIndexOutOfBoundsException이 발생한다"
+      ],
+      "answerIndex": 2,
+      "explanation": "int[] a; 는 선언만 한 상태로 a는 null이다. 배열 객체를 new로 정의하지 않았기 때문에 a[0]=1처럼 원소에 접근하면 실행 시 NullPointerException(널 포인터 예외)이 발생한다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "medium",
+      "mcType": "bug",
+      "prompt": "다음 코드 중 컴파일 에러가 발생하는 줄은?",
+      "code": "int[] a = {1, 2, 3};   // (1)\nint[] b;               // (2)\nb = new int[]{4, 5, 6}; // (3)\nb = {7, 8, 9};         // (4)",
+      "choices": [
+        "(1)번 줄",
+        "(2)번 줄",
+        "(3)번 줄",
+        "(4)번 줄"
+      ],
+      "answerIndex": 3,
+      "explanation": "단축형 중괄호 표기 {7, 8, 9}는 선언과 동시에 초기화할 때만 사용할 수 있다. 이미 선언된 변수에 b = {7, 8, 9};처럼 나중에 대입하면 컴파일 에러가 발생한다. 대신 b = new int[]{7, 8, 9};를 써야 한다."
+    },
+    {
+      "category": "concept",
+      "difficulty": "easy",
+      "mcType": "concept",
+      "prompt": "배열(Array)의 길이(length)를 구하는 올바른 표현은?",
+      "code": "int[] a = new int[5];",
+      "choices": [
+        "a.length()",
+        "a.length",
+        "a.size",
+        "length(a)"
+      ],
+      "answerIndex": 1,
+      "explanation": "배열의 길이(length)는 메서드가 아니라 상수 필드이므로 괄호 없이 a.length로 접근한다. a.length()는 메서드 호출 형태라 컴파일 에러가 발생한다. size()는 컬렉션(List 등)에서 쓰는 방식이다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "medium",
+      "mcType": "output",
+      "prompt": "다음 코드의 출력 결과는?",
+      "code": "int[] a = new int[]{10, 20, 30};\nSystem.out.println(a.length);",
+      "choices": [
+        "0",
+        "3",
+        "30",
+        "컴파일 에러"
+      ],
+      "answerIndex": 1,
+      "explanation": "new int[]{10, 20, 30}은 중괄호 안의 원소 개수로 배열의 크기가 자동 결정된다. 원소가 3개이므로 길이(length)는 3이다."
+    },
+    {
+      "category": "concept",
+      "difficulty": "medium",
+      "mcType": "concept",
+      "prompt": "기본형(Primitive Type) 배열을 정의했을 때 각 원소의 자동 초기화 값으로 옳지 않은 것은?",
+      "code": "",
+      "choices": [
+        "int → 0",
+        "double → 0.0",
+        "boolean → false",
+        "객체(참조형) → 0"
+      ],
+      "answerIndex": 3,
+      "explanation": "배열을 new로 정의하면 원소가 자동 초기화된다. int는 0, double은 0.0, boolean은 false로 초기화된다. 그러나 객체(참조형) 배열의 원소는 0이 아니라 null로 초기화되므로 4번이 틀렸다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "hard",
+      "mcType": "bug",
+      "prompt": "다음 코드에서 실행 시 예외가 발생하는 부분은?",
+      "code": "String[] s = new String[3];\nSystem.out.println(s[0].length());",
+      "choices": [
+        "정상적으로 0이 출력된다",
+        "빈 문자열이 출력된다",
+        "NullPointerException(널 포인터 예외)이 발생한다",
+        "ArrayIndexOutOfBoundsException이 발생한다"
+      ],
+      "answerIndex": 2,
+      "explanation": "String은 참조형(Reference Type)이므로 new String[3]로 정의하면 각 원소가 null로 초기화된다. s[0]이 null인 상태에서 s[0].length()처럼 메서드를 호출하면 NullPointerException(널 포인터 예외)이 발생한다."
+    },
+    {
+      "category": "concept",
+      "difficulty": "medium",
+      "mcType": "concept",
+      "prompt": "배열(Array)의 원소가 메모리에 연속적으로 저장됨으로써 얻는 가장 큰 장점은?",
+      "code": "",
+      "choices": [
+        "원소를 인덱스로 빠르게 접근할 수 있다",
+        "배열의 크기를 실행 중에 자유롭게 늘릴 수 있다",
+        "서로 다른 자료형을 한 배열에 섞어 담을 수 있다",
+        "원소 삽입과 삭제가 항상 매우 빠르다"
+      ],
+      "answerIndex": 0,
+      "explanation": "배열의 원소는 메모리에 연속적으로 저장되므로 인덱스를 이용해 원하는 위치의 원소에 빠르게(상수 시간) 접근할 수 있다. 다만 크기는 한 번 정해지면 변경할 수 없고, 한 배열에는 동일한 자료형만 담을 수 있다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "easy",
+      "mcType": "concept",
+      "prompt": "다음 중 선언과 동시에 초기화할 때만 허용되는 단축형 표기는?",
+      "code": "",
+      "choices": [
+        "int[] a = new int[5];",
+        "int[] a = {1, 2, 3};",
+        "int[] a = new int[]{1, 2, 3};",
+        "int[] a;"
+      ],
+      "answerIndex": 1,
+      "explanation": "중괄호만 사용하는 단축형 표기 {1, 2, 3}은 선언과 동시에 초기화할 때만 쓸 수 있다. new int[]{...} 형태는 선언 시점이 아니더라도 사용할 수 있어 단축형의 제약을 받지 않는다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "hard",
+      "mcType": "output",
+      "prompt": "다음 코드의 출력 결과는?",
+      "code": "int[] a = {1, 2, 3};\nint[] b = a;\nb[0] = 99;\nSystem.out.println(a[0]);",
+      "choices": [
+        "1",
+        "99",
+        "0",
+        "컴파일 에러"
+      ],
+      "answerIndex": 1,
+      "explanation": "배열(Array)은 참조형(Reference Type)이라 b = a는 같은 배열 객체의 주소를 복사한다. 따라서 a와 b는 동일한 배열을 가리키며, b[0]을 99로 바꾸면 a[0]도 99가 된다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "exam",
+      "mcType": "completion",
+      "prompt": "길이(length)가 5이고 모든 원소가 0인 정수 배열을 만들려고 한다. 빈칸에 들어갈 코드로 옳은 것은?",
+      "code": "int[] a = ________;\n// a의 모든 원소는 0이어야 한다",
+      "choices": [
+        "{0, 0, 0, 0, 0, 0}",
+        "new int[5]",
+        "new int(5)",
+        "int[5]"
+      ],
+      "answerIndex": 1,
+      "explanation": "new int[5]는 길이(length) 5인 int 배열을 생성하며 모든 원소가 0으로 자동 초기화된다. 1번은 원소가 6개라 길이가 다르고, new int(5)와 int[5]는 문법 오류다."
+    },
+    {
+      "category": "concept",
+      "difficulty": "hard",
+      "mcType": "output",
+      "prompt": "다음 코드의 출력 결과는?",
+      "code": "int[] a = new int[3];\nint total = 0;\nfor (int i = 0; i < a.length; i++) {\n    total += a[i];\n}\nSystem.out.println(total);",
+      "choices": [
+        "0",
+        "3",
+        "6",
+        "NullPointerException"
+      ],
+      "answerIndex": 0,
+      "explanation": "new int[3]로 정의된 배열의 모든 원소는 0으로 자동 초기화된다. 0 + 0 + 0 이므로 total은 0이 출력된다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "exam",
+      "mcType": "bug",
+      "prompt": "다음 코드를 실행했을 때의 결과로 옳은 것은?",
+      "code": "int[] a = new int[]{1, 2, 3};\nSystem.out.println(a[3]);",
+      "choices": [
+        "3이 출력된다",
+        "0이 출력된다",
+        "ArrayIndexOutOfBoundsException이 발생한다",
+        "NullPointerException(널 포인터 예외)이 발생한다"
+      ],
+      "answerIndex": 2,
+      "explanation": "원소가 3개인 배열의 유효한 인덱스는 0, 1, 2뿐이다. a[3]은 길이(length) 범위를 벗어난 접근이므로 실행 시 ArrayIndexOutOfBoundsException이 발생한다."
+    },
+    {
+      "category": "concept",
+      "difficulty": "medium",
+      "mcType": "concept",
+      "prompt": "배열(Array)에 대한 설명으로 옳지 않은 것은?",
+      "code": "",
+      "choices": [
+        "한 번 정해진 길이(length)는 실행 중에 변경할 수 없다",
+        "하나의 배열에는 같은 자료형의 데이터만 저장할 수 있다",
+        "선언만 한 배열 변수의 초기값은 null이다",
+        "배열은 기본형(Primitive Type)이므로 변수에 값이 직접 저장된다"
+      ],
+      "answerIndex": 3,
+      "explanation": "배열(Array)은 기본형이 아니라 참조형(Reference Type)이다. 따라서 변수에는 값이 아니라 배열 객체의 주소가 저장된다. 나머지 설명은 모두 옳다."
+    },
+    {
+      "category": "decl-def",
+      "difficulty": "exam",
+      "mcType": "algorithm",
+      "prompt": "정수 배열 a에서 가장 큰 값을 찾으려고 한다. 빈칸에 들어갈 코드로 옳은 것은?",
+      "code": "int[] a = {3, 7, 2, 9, 5};\nint max = a[0];\nfor (int i = 1; i < a.length; i++) {\n    if (________) {\n        max = a[i];\n    }\n}\nSystem.out.println(max);",
+      "choices": [
+        "a[i] > max",
+        "a[i] < max",
+        "max > a[i]",
+        "i > max"
+      ],
+      "answerIndex": 0,
+      "explanation": "현재 원소 a[i]가 지금까지의 최댓값 max보다 클 때(a[i] > max) max를 갱신해야 한다. 결과적으로 9가 출력된다. 2번과 3번은 최솟값을 찾는 조건이 되어 틀리다."
+    }
+  ]
+}
