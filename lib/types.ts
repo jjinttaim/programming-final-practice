@@ -73,9 +73,12 @@ export interface DebuggingQuestion extends BaseQuestion {
 export interface CodingProblem extends BaseQuestion {
   title: string;
   description: string; // 문제 설명 (한국어)
-  starterCode?: string; // 코드 작성 모드 시작 코드(선택)
-  referenceSolution: string; // 정답 코드 (타이핑/비교/빈칸의 원본)
+  className?: string; // 작성해야 할 public class 이름
+  writeScope?: string; // 어느 부분을 작성하는지 안내 (예: "메서드 본문만")
+  starterCode?: string; // 코드 작성 모드 시작 코드(스켈레톤)
+  referenceSolution: string; // 정답 코드 (타이핑/비교/빈칸의 원본, 완성된 전체 코드)
   expectedOutput?: string; // 실행 시 예상 출력 (시뮬레이션용)
+  outputNote?: string; // 출력 관련 부가 설명 (예: 랜덤이라 매번 다름)
   hint?: string;
   lineNotes?: { line: number; note: string }[]; // 줄별 해설(AI 튜터용)
 }

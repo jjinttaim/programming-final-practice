@@ -45,10 +45,16 @@ export default function CodePage() {
 
   const doRun = () => {
     if (!problem) return;
-    setRunOut(
-      problem.expectedOutput ??
-        "이 문제는 메서드 단위 예제라 자동 실행 결과가 없습니다.\n‘비교’ 버튼으로 정답 코드와 맞춰보세요."
-    );
+    if (problem.expectedOutput) {
+      setRunOut(
+        problem.expectedOutput +
+          (problem.outputNote ? `\n\n// ${problem.outputNote}` : "")
+      );
+    } else {
+      setRunOut(
+        "이 문제는 자동 실행 결과가 정해져 있지 않습니다.\n‘비교’ 버튼으로 정답 코드와 맞춰보세요."
+      );
+    }
   };
 
   if (!hydrated) return <div className="text-ink-muted">불러오는 중…</div>;
@@ -84,12 +90,29 @@ export default function CodePage() {
         <div className="min-w-0">
           {problem && (
             <div className="card mb-3 p-4">
-              <div className="mb-1 flex items-center gap-2">
+              <div className="mb-2 flex flex-wrap items-center gap-2">
                 <h2 className="font-bold">{problem.title}</h2>
                 <DiffBadge d={problem.difficulty} />
                 <span className="chip">{CATEGORY_MAP[problem.category].short}</span>
+                {problem.className && (
+                  <span className="chip text-brand-soft">
+                    클래스 이름: <code className="ml-1 font-mono">{problem.className}</code>
+                  </span>
+                )}
               </div>
-              <p className="text-sm text-ink-soft">{problem.description}</p>
+              <p className="whitespace-pre-line text-sm leading-relaxed text-ink-soft">
+                {problem.description}
+              </p>
+              {problem.writeScope && (
+                <div className="mt-3 flex items-start gap-2 rounded-lg border border-brand/30 bg-brand/10 p-2.5 text-sm text-ink">
+                  <span className="shrink-0 font-bold text-brand-soft">✍ 작성 범위</span>
+                  <span className="text-ink-soft">{problem.writeScope}</span>
+                </div>
+              )}
+              <div className="mt-2 text-xs text-ink-muted">
+                아래 에디터에는 <b>클래스 틀과 main이 이미 채워져</b> 있어요. <code>// TODO</code> 부분만 작성한 뒤
+                <b className="text-ink"> 비교</b> 버튼으로 정답과 맞춰보세요.
+              </div>
               {problem.hint && (
                 <details className="mt-2 text-sm">
                   <summary className="cursor-pointer text-brand-soft">💡 힌트 보기</summary>
